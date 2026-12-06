@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тортики & Тістечка</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Тортики <span>&</span> Тістечка</h1>
+    </header>
+
+    <main>
+
+        <input type="radio" name="filter" id="all" checked>
+        <input type="radio" name="filter" id="pie">
+        <input type="radio" name="filter" id="cookie">
+        <input type="radio" name="filter" id="roll">
+        <input type="radio" name="filter" id="cake">
+        <input type="radio" name="filter" id="cheese">
+
+        <div class="filters">
+            <label for="pie">Пиріг</label>
+            <label for="cookie">Тістечко</label>
+            <label for="roll">Рулет</label>
+            <label for="cake">Торт</label>
+            <label for="cheese">Сирник</label>
+            <label for="all">Скинути фільтр</label>
+        </div>
+
+        <section class="gallery">
+
+            <article class="card cake">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800" alt="Торт">
+                <div class="description">
+                    <span>Торт:</span>
+                    <strong>Сметанковий</strong>
+                </div>
+                <p>Калорії у порції: 265 кКал</p>
+            </article>
+
+            <article class="card cookie">
+                <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=800" alt="Тістечко">
+                <div class="description">
+                    <span>Тістечко:</span>
+                    <strong>Мафін</strong>
+                </div>
+                <p>Калорії у порції: 305 кКал</p>
+            </article>
+
+            <article class="card cheese">
+                <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800" alt="Сирник">
+                <div class="description">
+                    <span>Сирник:</span>
+                    <strong>Три ягоди</strong>
+                </div>
+                <p>Калорії у порції: 450 кКал</p>
+            </article>
+
+            <article class="card cake">
+                <img src="https://images.unsplash.com/photo-1741244133035-660d79b51bfd?auto=format&fit=crop&w=800&q=85" alt="Шоколадний торт">
+                <div class="description">
+                    <span>Торт:</span>
+                    <strong>Смачний</strong>
+                </div>
+                <p>Калорії у порції: 523 кКал</p>
+            </article>
+
+            <article class="card roll">
+                <img src="https://images.unsplash.com/photo-1586511925558-a4c6376fe65f?w=800" alt="Рулет">
+                <div class="description">
+                    <span>Рулет:</span>
+                    <strong>Святковий</strong>
+                </div>
+                <p>Калорії у порції: 380 кКал</p>
+            </article>
+
+            <article class="card pie">
+                <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=85" alt="Домашній пиріг">
+                <div class="description">
+                    <span>Пиріг:</span>
+                    <strong>Свято у бабусі</strong>
+                </div>
+                <p>Калорії у порції: 298 кКал</p>
+            </article>
+
+            <article class="card cake">
+                <img src="https://images.unsplash.com/photo-1735417132780-e27f916afb4e?auto=format&fit=crop&w=800&q=85" alt="Торт із ведмедиками">
+                <div class="description">
+                    <span>Торт:</span>
+                    <strong>Ведмедик</strong>
+                </div>
+                <p>Калорії у порції: 600 кКал</p>
+            </article>
+
+            <article class="card cake">
+                <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800" alt="Торт">
+                <div class="description">
+                    <span>Торт:</span>
+                    <strong>Живі квіти</strong>
+                </div>
+                <p>Калорії у порції: 438 кКал</p>
+            </article>
+
+            <article class="card cookie">
+                <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800" alt="Тістечко">
+                <div class="description">
+                    <span>Тістечко:</span>
+                    <strong>Лимонне з маком</strong>
+                </div>
+                <p>Калорії у порції: 348 кКал</p>
+            </article>
+
+        </section>
+
+        <aside class="sidebar">
+            <h3>Калорії у порції</h3>
+            <input type="range" min="0" max="600" value="300">
+            <p>Від 0 до 400 кКал</p>
+
+            <h3>Види виробів</h3>
+            <label for="pie">Пиріг</label>
+            <label for="roll">Рулет</label>
+            <label for="cheese">Сирники</label>
+            <label for="cookie">Тістечко</label>
+            <label for="cake">Торт</label>
+            <label for="all">Скинути фільтр</label>
+        </aside>
+
+    </main>
+
+    <footer>
+        <p>Контакти: tortik@smakota.ua</p>
+        <p>© 2026 Smakota</p>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,302 @@
+
+/* ОСНОВНІ НАЛАШТУВАННЯ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #263746;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #dddddd;
+}
+
+/* ЗАГОЛОВОК */
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 38px;
+    font-weight: normal;
+}
+
+header span {
+    color: #e34c68;
+    font-weight: bold;
+}
+
+/* ОСНОВНЕ КОМПОНУВАННЯ */
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    grid-template-areas:
+        "filters sidebar"
+        "gallery sidebar";
+    gap: 15px;
+}
+
+/* ПРИХОВУЄМО RADIO BUTTON */
+
+main input[type="radio"] {
+    display: none;
+}
+
+/* КНОПКИ ФІЛЬТРА */
+
+.filters {
+    grid-area: filters;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filters label {
+    flex: 1 1 100px;
+    text-align: center;
+    padding: 12px;
+    background-color: #e9ecef;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.filters label:hover {
+    background-color: #d4dce2;
+}
+
+/* АКТИВНА КНОПКА */
+
+#all:checked ~ .filters label[for="all"],
+#pie:checked ~ .filters label[for="pie"],
+#cookie:checked ~ .filters label[for="cookie"],
+#roll:checked ~ .filters label[for="roll"],
+#cake:checked ~ .filters label[for="cake"],
+#cheese:checked ~ .filters label[for="cheese"] {
+    background-color: #e7b6c1;
+}
+
+/* ГАЛЕРЕЯ */
+
+.gallery {
+    grid-area: gallery;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+/* КАРТКИ */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background-color: #f5f6f8;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    padding: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 4px;
+}
+
+.description {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 10px 0;
+    border-bottom: 1px solid #dddddd;
+    min-height: 55px;
+    font-size: 14px;
+}
+
+.card p {
+    margin-top: auto;
+    padding-top: 12px;
+    font-size: 13px;
+}
+
+/* БОКОВА ПАНЕЛЬ */
+
+.sidebar {
+    grid-area: sidebar;
+    background-color: #f5f6f8;
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.sidebar h3 {
+    font-size: 17px;
+    margin: 15px 0;
+    text-align: center;
+}
+
+.sidebar input[type="range"] {
+    width: 100%;
+    margin: 15px 0;
+    accent-color: #263746;
+}
+
+.sidebar p {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.sidebar label {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    margin: 8px 0;
+    background-color: #e1e5e8;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.sidebar label:hover {
+    background-color: #d4dce2;
+}
+
+/* ФІЛЬТРАЦІЯ БЕЗ JAVASCRIPT */
+
+#pie:checked ~ .gallery .card:not(.pie),
+#cookie:checked ~ .gallery .card:not(.cookie),
+#roll:checked ~ .gallery .card:not(.roll),
+#cake:checked ~ .gallery .card:not(.cake),
+#cheese:checked ~ .gallery .card:not(.cheese) {
+    display: none;
+}
+
+/* FOOTER */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #dddddd;
+    font-size: 13px;
+}
+
+/* ПЛАНШЕТИ: 730px - 1200px */
+
+@media screen and (min-width: 730px) and (max-width: 1200px) {
+
+    .container {
+        margin: 15px;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .card img {
+        height: 130px;
+    }
+
+    .description {
+        font-size: 12px;
+        min-height: 45px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    footer {
+        font-size: 12px;
+    }
+}
+
+/* МОБІЛЬНІ ПРИСТРОЇ: 375px - 729px */
+
+@media screen and (min-width: 375px) and (max-width: 729px) {
+
+    .container {
+        margin: 10px;
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 29px;
+    }
+
+    main {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .filters {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .filters label {
+        padding: 12px 5px;
+        font-size: 15px;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .card img {
+        height: 240px;
+    }
+
+    .description {
+        font-size: 15px;
+        min-height: auto;
+    }
+
+    .card p {
+        font-size: 14px;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+    }
+}
